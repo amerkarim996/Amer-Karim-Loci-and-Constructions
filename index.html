@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المحل الهندسي</title>
+<meta name="description" content="المحل الهندسي: شكل المحل من الشرط، ومعادلة المحور العمودي لقطعة، ونقط تقاطع شرطين مع بعض.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4448; --dim:#7f858a; --teal:#2f8f8a; --amber:#a8762f; --line:rgba(160,175,175,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #dcf0ee 0%, rgba(220,240,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f8efdc 0%, rgba(248,239,220,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f8f8 0%, rgba(243,248,248,0) 65%),
+      linear-gradient(180deg, #fcfefe 0%, #f8faf9 52%, #fdf9f4 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--teal); }
+  .sub { margin:0 auto; max-width:720px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,150,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--amber); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; direction:ltr; text-align:left;
+  }
+  input[type=number] { width:88px; }
+  select { font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif; direction:rtl; text-align:right; min-width:280px; }
+  input:focus, select:focus { outline:2px solid rgba(47,143,138,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } .out.two { grid-template-columns:repeat(2,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5555; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--teal); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif; font-size:15px; line-height:1.6; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:74px; } select { min-width:200px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· المحل الهندسي</span></h1>
+  <p class="sub">المحل الهندسي هو مجموعة النقط اللي بتحقق شرط. الصفحة بتقول شكل المحل لكل شرط، وبتحسب معادلة المحور العمودي لقطعة، وبتلاقي نقط تقاطع شرطين مع بعض.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. شكل المحل من الشرط</h2>
+    <p class="formula ltr">locus = the set of points that satisfy one condition</p>
+    <p class="hint">اختار الشرط، والصفحة بتقول شكل المحل وليه.</p>
+    <div class="row">
+      <span class="field"><label for="condSel">الشرط</label><select id="condSel"></select></span>
+    </div>
+    <div class="out two">
+      <div class="cell"><div class="k">الشرط</div><div class="v ar" id="condOut">-</div></div>
+      <div class="cell"><div class="k">شكل المحل</div><div class="v ar" id="shapeOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. المحور العمودي لقطعة</h2>
+    <p class="formula ltr">midpoint of AB , slope = -1 / m_AB</p>
+    <p class="hint">إحداثيات النقطتين A و B، والمحور هو محل النقط اللي على بعد متساوٍ منهم.</p>
+    <div class="row">
+      <span class="field"><label for="ax">A: x</label><input type="number" id="ax" value="0" step="1"></span>
+      <span class="field"><label for="ay">A: y</label><input type="number" id="ay" value="0" step="1"></span>
+      <span class="field"><label for="bx">B: x</label><input type="number" id="bx" value="4" step="1"></span>
+      <span class="field"><label for="by">B: y</label><input type="number" id="by" value="0" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">المنتصف</div><div class="v" id="midOut">-</div></div>
+      <div class="cell"><div class="k">طول AB</div><div class="v" id="lenOut">-</div></div>
+      <div class="cell"><div class="k">ميل المحور</div><div class="v" id="slopeOut">-</div></div>
+      <div class="cell"><div class="k">معادلة المحور</div><div class="v" id="eqOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. شرطين مع بعض</h2>
+    <p class="formula ltr">distance from A = r , distance from A = distance from B</p>
+    <p class="hint">النقط اللي على بعد r من A وفي نفس الوقت على بعد متساوٍ من A و B. دول نقط تقاطع دائرة مع المحور العمودي.</p>
+    <div class="row">
+      <span class="field"><label for="cx">A: x</label><input type="number" id="cx" value="0" step="1"></span>
+      <span class="field"><label for="cy">A: y</label><input type="number" id="cy" value="0" step="1"></span>
+      <span class="field"><label for="dx">B: x</label><input type="number" id="dx" value="4" step="1"></span>
+      <span class="field"><label for="dy">B: y</label><input type="number" id="dy" value="0" step="1"></span>
+      <span class="field"><label for="rad">r</label><input type="number" id="rad" value="3" step="0.5" min="0"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">عدد النقط</div><div class="v ar" id="countOut">-</div></div>
+      <div class="cell"><div class="k">النقطة الأولى</div><div class="v" id="p1Out">-</div></div>
+      <div class="cell"><div class="k">النقطة التانية</div><div class="v" id="p2Out">-</div></div>
+      <div class="cell"><div class="k">بعد المحور عن A</div><div class="v" id="distOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function pt(p) { return '(' + fmt(p.x) + ', ' + fmt(p.y) + ')'; }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  Locus.list().forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c.id; o.textContent = c.ar;
+    $('condSel').appendChild(o);
+  });
+
+  function run1() {
+    try {
+      var r = Locus.describe($('condSel').value);
+      $('condOut').textContent = r.ar;
+      $('shapeOut').textContent = r.shape;
+      good('msg1', r.reason);
+    } catch (e) { bad(['condOut', 'shapeOut'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var A = { x: Number($('ax').value), y: Number($('ay').value) };
+      var B = { x: Number($('bx').value), y: Number($('by').value) };
+      var r = Locus.bisector(A, B);
+      $('midOut').textContent = pt(r.midpoint);
+      $('lenOut').textContent = fmt(r.length);
+      $('slopeOut').textContent = r.slope === null ? 'رأسي' : fmt(r.slope);
+      $('eqOut').innerHTML = '<b>' + r.equation + '</b>';
+      good('msg2', 'منتصف AB ' + iso(pt(r.midpoint)) + ' وطوله ' + iso(fmt(r.length)) + '، فالمحور بيعدي من المنتصف وعمودي على القطعة، ومعادلته ' + iso(r.equation) + '.');
+    } catch (e) { bad(['midOut', 'lenOut', 'slopeOut', 'eqOut'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var A = { x: Number($('cx').value), y: Number($('cy').value) };
+      var B = { x: Number($('dx').value), y: Number($('dy').value) };
+      var r = Locus.intersect(A, B, Number($('rad').value));
+      $('countOut').textContent = r.count === 0 ? 'مفيش نقط' : (r.count === 1 ? 'نقطة واحدة' : 'نقطتين');
+      $('p1Out').textContent = r.points[0] ? pt(r.points[0]) : '—';
+      $('p2Out').textContent = r.points[1] ? pt(r.points[1]) : '—';
+      $('distOut').textContent = fmt(r.distance);
+      if (r.count === 0) {
+        good('msg3', 'مفيش نقط بتوافق الشرطين: بعد المحور عن A هو ' + iso(fmt(r.distance)) + ' وهو أكبر من نصف القطر ' + iso(fmt(r.radius)) + '.');
+      } else if (r.count === 1) {
+        good('msg3', 'فيه نقطة واحدة ' + iso(pt(r.points[0])) + '، وهي قاعدة العمود من A على المحور، لأن بعد المحور ' + iso(fmt(r.distance)) + ' بيساوي نصف القطر.');
+      } else {
+        good('msg3', 'فيه نقطتين ' + iso(pt(r.points[0])) + ' و ' + iso(pt(r.points[1])) + '، والتنين على بعد ' + iso(fmt(r.radius)) + ' من A وعلى بعد متساوٍ من A و B.');
+      }
+    } catch (e) { bad(['countOut', 'p1Out', 'p2Out', 'distOut'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['condSel', 'ax', 'ay', 'bx', 'by', 'cx', 'cy', 'dx', 'dy', 'rad'].forEach(function (id) {
+    $(id).addEventListener('input', all);
+    $(id).addEventListener('change', all);
+  });
+  all();
+})();
+</script>
+</body>
+</html>
