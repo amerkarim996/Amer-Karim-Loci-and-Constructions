@@ -163,6 +163,7 @@
       var r = Locus.bisector(A, B);
       $('midOut').textContent = pt(r.midpoint);
       $('lenOut').textContent = fmt(r.length);
+      $('slopeOut').className = r.slope === null ? 'v ar' : 'v';
       $('slopeOut').textContent = r.slope === null ? 'رأسي' : fmt(r.slope);
       $('eqOut').innerHTML = '<b>' + r.equation + '</b>';
       good('msg2', 'منتصف AB ' + iso(pt(r.midpoint)) + ' وطوله ' + iso(fmt(r.length)) + '، فالمحور بيعدي من المنتصف وعمودي على القطعة، ومعادلته ' + iso(r.equation) + '.');
