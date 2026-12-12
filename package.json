@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-loci-and-constructions",
+  "version": "1.0.0",
+  "description": "Loci in Arabic: the shape each condition gives, the perpendicular bisector of a segment as an equation, and the points where two conditions hold at once",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["geometry", "locus", "perpendicular-bisector", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
